@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f3ed">
+<title>cardputer — field guide / gift edition</title>
+<style>
+:root{
+ --paper:#f4f3ed;--white:#fbfaf6;--ink:#171816;--muted:#777a72;--line:#d6d5cd;
+ --acid:#d8f36a;--orange:#f16b3a;--blue:#dce7ed;--max:1060px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.62 system-ui, -apple-system, ui-monospace}
+a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#626d2f}
+img{max-width:100%;display:block}
+.mono,.label,.index a,.meta,.num,.chip{font-family:"SFMono-Regular",Consolas,monospace}
+.wrap{max-width:var(--max);padding:0 30px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;padding:17px 0;border-bottom:1px solid var(--ink);font:11px "SFMono-Regular",Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+.top .mark{display:flex;gap:12px;align-items:center}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--orange);display:inline-block}
+.hero{padding:42px 0 50px}
+.hero-grid{display:grid;grid-template-columns:1fr .9fr;gap:38px;align-items:center}
+.overline{font:12px "SFMono-Regular",Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(64px,11vw,132px);line-height:.77;letter-spacing:-.095em;font-weight:800;margin:25px 0 24px}
+h1 span{display:block;font-size:.23em;letter-spacing:-.025em;line-height:1.25;margin-top:27px;font-weight:500}
+.deck{font-size:19px;line-height:1.38;max-width:510px;margin:0}
+.meta{display:flex;gap:13px;flex-wrap:wrap;font-size:10px;text-transform:uppercase;letter-spacing:.08em;margin-top:28px;color:var(--muted)}
+.hero-image img{width:100%;height:auto;object-fit:contain;mix-blend-mode:multiply}
+.image-cap{display:flex;justify-content:space-between;gap:12px;font:10px "SFMono-Regular",Consolas,monospace;text-transform:uppercase;color:var(--muted);padding:10px 3px 1px}
+.intro-band{background:var(--acid);padding:18px 0}
+.intro-band .wrap{display:flex;gap:22px;align-items:center;justify-content:space-between}
+.intro-band strong{font:12px "SFMono-Regular",Consolas,monospace;text-transform:uppercase}
+.intro-band p{margin:0;max-width:760px;font-size:14px}
+.index{padding:45px 0 48px;border-bottom:1px solid var(--ink)}
+.index-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}
+.index h2{font-size:34px;margin:0;letter-spacing:-.06em}
+.index-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 20px}
+.index a{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;font-size:12px}
+.index a span:last-child{color:var(--muted)}
+main{padding-bottom:80px}
+section{padding:62px 0 58px;border-bottom:1px solid var(--ink);scroll-margin-top:14px}
+.section-head{display:grid;grid-template-columns:130px 1fr;gap:25px;align-items:start;margin-bottom:25px}
+.num{font-size:13px;color:var(--orange);padding-top:8px}
+h2{font-size:clamp(33px,5vw,54px);line-height:.98;letter-spacing:-.065em;font-weight:700;margin:0 0 17px}
+h3{font-size:21px;letter-spacing:-.04em;margin:28px 0 8px;line-height:1.1}
+p{margin:10px 0 16px}
+.lede{font-size:19px;line-height:1.42;max-width:690px;margin:0}
+.small{font-size:13px;color:var(--muted)}
+.rule{border-top:1px solid var(--line);margin:24px 0}
+.notice{display:grid;grid-template-columns:155px 1fr;gap:22px;background:#fff0e9;border:1px solid #e8ad94;padding:21px 23px;margin:24px 0}
+.notice .label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#a33f20}
+.notice p{margin:0 0 9px}
+.notice strong{font-weight:700}
+.note{background:var(--white);border:1px solid var(--line);padding:18px 21px;margin:22px 0}
+.note .label{font-size:10px;text-transform:uppercase;color:var(--muted);letter-spacing:.12em;margin-bottom:7px}
+.step-list{counter-reset:steps;list-style:none;padding:0;margin:20px 0}
+.step-list li{counter-increment:steps;display:grid;grid-template-columns:40px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line);margin:0}
+.step-list li:before{content:counter(steps,decimal-leading-zero);font:12px "SFMono-Regular",Consolas,monospace;color:var(--orange);padding-top:3px}
+.spec-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);margin:26px 0}
+.spec{padding:16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:110px}
+.spec b{display:block;font:19px "SFMono-Regular",Consolas,monospace;margin-bottom:7px}
+.spec small{color:var(--muted);font-size:12px;line-height:1.35;display:block}
+.firmware-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0}
+.fw{background:var(--white);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;min-height:250px}
+.fw .chip{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.fw h3{margin:14px 0 9px;font-size:25px}
+.fw p{font-size:14px;margin:0 0 15px}
+.fw a{font-size:12px;margin-top:auto;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:4px;width:max-content}
+.fw .sub{font-size:11px;color:var(--muted);margin-top:7px}
+.kit-shot{display:grid;grid-template-columns:1fr .8fr;gap:24px;align-items:center;margin:25px 0}
+.kit-shot img{background:var(--white);padding:10px;border:1px solid var(--line)}
+ol,ul{padding-left:22px}
+li{margin:7px 0}
+.inline-links{display:flex;flex-wrap:wrap;gap:10px 19px;margin-top:18px}
+.inline-links a{font-size:13px}
+.resources{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.resources h3{margin-top:0}
+.resources a{display:block;font-size:13px;padding:7px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.footer{padding:32px 0 44px}
+.footer .signoff{font-size:clamp(32px,6vw,67px);font-weight:700;letter-spacing:-.07em;line-height:.95;margin:14px 0}
+.footer small{font:10px "SFMono-Regular",Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:720px){
+ .wrap{padding:0 19px}.hero-grid{grid-template-columns:1fr;gap:26px}.hero-image{max-width:560px}
+ .index-grid{grid-template-columns:1fr 1fr}.section-head{grid-template-columns:1fr;gap:8px}
+ .notice{grid-template-columns:1fr;gap:8px}.spec-grid{grid-template-columns:1fr 1fr}
+ .firmware-grid,.resources,.kit-shot{grid-template-columns:1fr}.intro-band .wrap{align-items:flex-start;flex-direction:column;gap:7px}
+}
+@media(max-width:420px){h1{font-size:61px}.index-grid{grid-template-columns:1fr}.spec-grid{grid-template-columns:1fr 1fr}.fw{min-height:0}}
+@media print{
+ body{background:white}.top,.index{break-inside:avoid}.index{position:static}
+ section{break-inside:avoid;padding:30px 0}.notice,.note,.fw{break-inside:avoid}
+ a{color:inherit}.wrap{max-width:none;padding:0 14mm}
+}
+</style>
+</head>
+<body>
+<header class="wrap">
+ <div class="top"><div class="mark"><span class="dot"></span> pocket hardware / m5stack</div><div>notes for a Сережа&nbsp; · &nbsp;001</div></div>
+ <div class="hero">
+  <div class="hero-grid">
+   <div>
+    <div class="overline">a tiny computer with room to play</div>
+    <h1>card<br>puter<span>field guide / new year gift edition</span></h1>
+    <p class="deck">Маленький карманный компьютер, который может быть радионодой, мини-грувбоксом, пультом, сенсорным логгером или просто поводом что-нибудь прошить</p>
+    <div class="meta"><span>cardputer-adv</span><span>·</span><span>mesh kit / k152</span><span>·</span></div>
+   </div>
+   <div class="hero-image">
+    <img src="https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1240/K152-Cardputer-Mesh-Kit-main-pictures_02.webp" alt="M5Stack Cardputer Mesh Kit with LoRa and GNSS expansion">
+    <div class="image-cap"><span></span><span>cardputer mesh kit</span></div>
+   </div>
+  </div>
+ </div>
+</header>
+<div class="intro-band"><div class="wrap"><strong>first things first</strong><p>Сначала собери и запусти его безопасно. Потом подключи телефон. А дальше можно менять прошивки, ставить всякие разные штуки и смотреть, что еще придумали с ним. А также что-то навайбкодить самому</p></div></div>
+<div class="wrap">
+ <div class="index" id="index">
+  <div class="index-head"><h2>index</h2><span class="overline">tap to jump</span></div>
+  <div class="index-grid">
+   <a href="#01"><span>01 / meet the cardputer</span><span>↘</span></a>
+   <a href="#02"><span>02 / first start</span><span>↘</span></a>
+   <a href="#03"><span>03 / meshtastic, briefly</span><span>↘</span></a>
+   <a href="#04"><span>04 / try another firmware</span><span>↘</span></a>
+   <a href="#05"><span>05 / things to remember</span><span>↘</span></a>
+   <a href="#06"><span>06 / useful links</span><span>↘</span></a>
+  </div>
+ </div>
+
+ <main>
+ <section id="01">
+  <div class="section-head"><div class="num">01 — overview</div><div><h2>meet the cardputer</h2><p class="lede">Если коротко: это ESP32-S3-компьютер с крошечным экраном и клавиатурой. Внутри уже есть целая россыпь вещей, с которыми можно экспериментировать.</p></div></div>
+  <div class="spec-grid">
+   <div class="spec"><b>ESP32-S3</b><small>основа устройства, Wi-Fi + Bluetooth</small></div>
+   <div class="spec"><b>56 keys</b><small>маленькая клавиатура и 1.14″ дисплей</small></div>
+   <div class="spec"><b>audio</b><small>микрофон, динамик, 3.5 mm output</small></div>
+   <div class="spec"><b>IR</b><small>инфракрасный передатчик</small></div>
+   <div class="spec"><b>IMU</b><small>датчик движения и ориентации</small></div>
+   <div class="spec"><b>microSD - дополнительно</b><small>файлы, сэмплы, проекты и логирование</small></div>
+  </div>
+  <div class="kit-shot">
+   <img src="https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1240/K152-Cardputer-Mesh-Kit-main-pictures_01.webp" alt="M5Stack technical overview of Cardputer Mesh Kit components">
+   <div><div class="overline">and this is the mesh part</div><h3>Cap LoRa-1262</h3><p>В комплекте Mesh Kit есть дополнительный модуль с LoRa-радио и GNSS. Он нужен для Meshtastic и спутниковых координат. Сам Cardputer остаётся самостоятельным устройством — для большинства сторонних прошивок важно смотреть поддержку именно Cardputer-Adv.</p><p class="small">Specs, board details and official tutorials: <a href="https://docs.m5stack.com/en/core/Cardputer_Mesh_Kit">M5Stack / Cardputer Mesh Kit</a>.</p></div>
+  </div>
+ </section>
+
+ <section id="02">
+  <div class="section-head"><div class="num">02 — quick start</div><div><h2>first start</h2><p class="lede">Хорошая новость: Mesh Kit уже приезжает с Meshtastic firmware. Для первого запуска ничего перепрошивать не нужно.</p></div></div>
+  <div class="notice"><div class="label">notice / read this first</div><div><p><strong>Не подключай и не включай устройство без установленной антенны.</strong></p><p>M5Stack предупреждает: так можно необратимо повредить оборудование. Сначала прикрути штатную LoRa-антенну к RP-SMA разъёму Cap LoRa-1262, потом подключай сам модуль к Cardputer-Adv. Не снимай и не устанавливай расширение под питанием.</p><p class="small">Это правило — самое важное во всём гайде. <a href="https://docs.m5stack.com/en/guide/cardputer_mesh_kit/meshtastic">Official safety note ↗</a></p></div></div>
+  <h3>1 / assemble</h3>
+  <ol class="step-list"><li>Убедись, что Cardputer выключен.</li><li>Прикрути антенну к RP-SMA разъёму на Cap LoRa-1262.</li><li>Подключи Cap к заднему разъёму Cardputer-Adv (EXT 2.54-14P), без перекоса.</li><li>Только теперь включай боковым переключателем или через USB-C.</li></ol>
+  <h3>2 / set the LoRa region</h3>
+  <p>При первом запуске появится экран <code>Set the LoRa Region</code>. Выбирай регион по месту фактического использования и местным радионормам. В Европе часто используют <code>EU_868</code>, но M5Stack отдельно подчёркивает: это пример на скриншоте, а не аппаратный default.</p>
+  <div class="note"><div class="label">frequency check</div>У Cap LoRa-1262 заявлен диапазон 868–923 MHz. Если разрешённый в месте использования профиль не покрывается диапазоном модуля, не передавай — нужно подходящее радиооборудование. Не обходи местные ограничения выбором другого региона.</div>
+  <p>Короткое нажатие боковой кнопки <code>G0</code> перемещает выбор, долгое — подтверждает. После выбора устройство перезагрузится в Meshtastic.</p>
+  <h3>3 / pair your phone</h3>
+  <p>Установи приложение <a href="https://meshtastic.org/downloads/">Meshtastic</a> для <a href="https://apps.apple.com/app/meshtastic/id1586432531">iOS</a>.</p>
+  <ol class="step-list"><li>Открой приложение и разреши Bluetooth.</li><li>Выбери найденный Cardputer. Если рядом несколько узлов, сравни 4-символьный short code в углу экрана.</li><li>Введи 6-значный Bluetooth pairing PIN, который покажет само устройство.</li><li>В настройках User задай `Long Name` и `Short Name` — короткое имя до 4 символов.</li></ol>
+  <div class="notice"><div class="label">small catch / esp32-s3</div><div><p><strong>Bluetooth и Wi-Fi в Meshtastic не работают одновременно.</strong></p><p>По умолчанию включён Bluetooth. Если включить Wi-Fi, телефон потеряет соединение Bluetooth. Вернуть его можно через USB и <a href="https://client.meshtastic.org/">Meshtastic Web Client</a> в Chrome — там отключить Wi-Fi.</p></div></div>
+  <p class="small">Quick checklist: устройство загрузилось · регион выбран · телефон спарился · имя изменено. GPS может не поймать спутники в помещении — попробуй на улице. Если поблизости нет других Meshtastic-устройств, mesh-общаться пока будет не с кем; это не поломка.</p>
+  <p><a href="https://docs.m5stack.com/en/guide/cardputer_mesh_kit/meshtastic">Full official setup walkthrough ↗</a></p>
+ </section>
+
+ <section id="03">
+  <div class="section-head"><div class="num">03 — in a minute</div><div><h2>meshtastic, briefly</h2><p class="lede">LoRa — радиосвязь для небольших сообщений и телеметрии. Meshtastic превращает совместимые устройства в mesh-сеть: они могут обмениваться сообщениями и ретранслировать их дальше.</p></div></div>
+  <div class="spec-grid">
+   <div class="spec"><b>LoRa</b><small>дальняя связь, небольшие объёмы данных</small></div>
+   <div class="spec"><b>Mesh</b><small>узлы могут передавать сообщения дальше</small></div>
+   <div class="spec"><b>GNSS</b><small>координаты со спутников, лучше на открытом небе</small></div>
+  </div>
+  <p>Ни мобильная сеть, ни обычный Wi-Fi для обмена между узлами не нужны. Но одному устройству не с кем строить mesh — поблизости нужны другие совместимые nodes с подходящими настройками. Это прикольная часть комплекта, но не единственная причина играться с Cardputer.</p>
+<div class="notice"><div class="label">brief comment</div><div><p><strong>Важно так-то</strong></p>В целом на приколы с антенной похуй, kit лишь для того чтобы было больше с чем поиграться. Скорее всего в Архангельске, да и в целом в РФ особо не поприкалываешься с мешсетями, хотя кто знает. Основной прикольчик в самом карпутере адв, поэтому дальше небольшой экскурс.<p></p><p><strong>Думаю не стоит дорожить прошивкой и можно снести эту и поставить любую другую, если нет сдшки. Если есть, то ставь сразу лаунчер и будет возможность иметь сразу много прошивок без ебли с переустановкой</strong></p></div></div>
+
+ </section>
+
+ <section id="04">
+  <div class="section-head"><div class="num">04 — rabbit hole</div><div><h2>try another firmware</h2><p class="lede">Самое интересное — community firmware. Для Cardputer уже есть проекты от музыкальных игрушек до альтернативных лаунчеров и универсальных ESP32-инструментов</p><p></p><p class="lede">Да у тебя есть флиппер, который закрывает часть приколов, хоть ты его особо и не юзаешь))) Но тут есть прикольные прошивки будто, не только хакерская темка, иногда пофаниться должно быть прикольно. Ниже немного примеров</p></div></div>
+  <div class="overline">music / make some noise</div>
+  <div class="firmware-grid">
+   <article class="fw"><div class="chip">01 / groovebox + sampler</div><h3>MicroGroove</h3><p>Три synth tracks в духе 303, восемь drum lanes (808 / 909 или samples), step sequencer, song mode, микрофонный sampling и resampling. Есть готовые релизы; для демо и сэмплов пригодится microSD.</p><a href="https://github.com/matoslav/MicroGroove">GitHub / releases ↗</a><div class="sub">community project · Cardputer-Adv</div></article>
+   <article class="fw"><div class="chip">02 / acid box</div><h3>MiniAcid</h3><p>Две 303-style synth-линии, 808-inspired drums, 16-step sequencers, mute и pattern/song arrangement. У проекта есть браузерная версия, чтобы сначала просто попробовать идею.</p><a href="https://github.com/urtubia/miniacid">GitHub / manual ↗</a><div class="sub">community project · Cardputer-Adv</div></article>
+   <article class="fw"><div class="chip">03 / experimental synth</div><h3>Cardputer Synth</h3><p>Polyphonic synth с несколькими голосами, resonant filter, modulation matrix, mic sampler, IMU expression и USB/BLE MIDI. Автор помечает проект как work in progress.</p><a href="https://github.com/chongjiazhen/cardputer-synth">GitHub / source ↗</a><div class="sub">work in progress · экспериментальный проект</div></article>
+   <article class="fw"><div class="chip">04 / more tools</div><h3>Bruce</h3><p>Многофункциональная ESP32 firmware с инструментами для Wi-Fi, Bluetooth, IR и других интерфейсов — набор зависит от устройства и сборки. Часть функций относится к security testing: используй только со своим оборудованием или с разрешением.</p><a href="https://github.com/pr3y/Bruce">GitHub / project ↗</a><div class="sub">multi-purpose ESP32 firmware</div></article>
+  </div>
+  <div class="note"><div class="label">when you want to switch between experiments</div><h3 style="margin:0 0 8px">Cardputer ADV Launcher</h3><p>Лаунчер для Cardputer-Adv: помогает устанавливать и запускать приложения из GitHub, с microSD или через web UI. Можно держать несколько проектов и переключаться между ними без постоянной перепрошивки по USB.</p><a href="https://github.com/AMasetti/CardputerADV-Launcher">GitHub / Cardputer ADV Launcher ↗</a></div>
+  <h3>before flashing anything</h3>
+  <p>Эти проекты в основном рассчитаны на <strong>сам Cardputer-Adv</strong>, а не на весь Mesh Kit с Cap LoRa-1262. Экран, клавиатура и базовые функции могут работать, но LoRa/GNSS-модуль не обязательно будет поддержан конкретной сборкой.</p>
+  <div class="notice"><div class="label">mesh kit / flashing</div><div><p><strong>Перед прошивкой отсоедини Cap LoRa-1262.</strong></p><p>M5Stack рекомендует снимать этот модуль перед прошивкой Cardputer-Adv. Делай это только на выключенном устройстве. Если собираешь kit обратно, сначала подключи антенну к Cap, затем присоедини модуль и только после этого включай устройство.</p><p>Проверяй, что firmware собрана именно под Cardputer-Adv. Не ставь случайный `.bin` из интернета только потому, что в названии есть Cardputer.</p></div></div>
+  <p class="small">Для установки используй M5Burner или инструкции конкретного проекта. Если штатная Meshtastic работает, не обязательно менять её сразу — сначала попробуй устройство как есть.</p>
+ </section>
+
+ <section id="05">
+  <div class="section-head"><div class="num">05 — keep in mind</div><div><h2>a few things to remember</h2><p class="lede">Никакой магии, просто несколько вещей, которые лучше знать до того, как начнёшь нажимать всё подряд.</p></div></div>
+  <ul>
+   <li>Сначала проверь штатную Meshtastic и сохрани ссылку на исходную прошивку.</li>
+   <li>Сверяй модель: Cardputer, Cardputer-Adv и Cardputer Mesh Kit — похожие названия, но не всегда взаимозаменяемые firmware targets.</li>
+   <li>Сторонние сборки могут не поддерживать Cap LoRa-1262 — это нормально, модуль отдельный.</li>
+   <li>Не жди из коробки полноценный синтезатор. Но community-проекты уже превращают его в довольно забавные музыкальные инструменты.</li>
+   <li>И да: никогда не включай LoRa-модуль без антенны.</li>
+  </ul>
+ </section>
+
+ <section id="06">
+  <div class="section-head"><div class="num">06 — bookmarks</div><div><h2>useful links</h2><p class="lede">Сохрани эти страницы — большая часть ответов на будущие вопросы будет где-то здесь.</p></div></div>
+  <div class="resources">
+   <div><h3>official / docs</h3>
+    <a href="https://docs.m5stack.com/en/core/Cardputer_Mesh_Kit">Cardputer Mesh Kit — specs</a>
+    <a href="https://docs.m5stack.com/en/guide/cardputer_mesh_kit/meshtastic">M5Stack — Meshtastic setup</a>
+    <a href="https://docs.m5stack.com/en/download">M5Stack downloads / M5Burner</a>
+    <a href="https://docs.m5stack.com/en/arduino/">M5Stack Arduino docs</a>
+    <a href="https://uiflow2.m5stack.com/">UIFlow2</a>
+   </div>
+   <div><h3>meshtastic</h3>
+    <a href="https://meshtastic.org/docs/introduction/">Meshtastic docs</a>
+    <a href="https://meshtastic.org/downloads/">Apps & downloads</a>
+    <a href="https://client.meshtastic.org/">Meshtastic Web Client</a>
+   </div>
+   <div><h3>music projects</h3>
+    <a href="https://github.com/matoslav/MicroGroove">MicroGroove</a>
+    <a href="https://github.com/urtubia/miniacid">MiniAcid</a>
+    <a href="https://github.com/chongjiazhen/cardputer-synth">Cardputer Synth / WIP</a>
+   </div>
+   <div><h3>tools & launchers</h3>
+    <a href="https://github.com/pr3y/Bruce">Bruce</a>
+    <a href="https://github.com/AMasetti/CardputerADV-Launcher">Cardputer ADV Launcher</a>
+    <a href="https://github.com/m5stack">M5Stack on GitHub</a>
+   </div>
+  </div>
+ </section>
+ <div class="footer"><small>cardputer / field guide 001 / made for you</small><div class="signoff">have fun.<br>make some noise.</div><small>not official m5stack documentation · for personal use only</small></div>
+ </main>
+</div>
+</body></html>
